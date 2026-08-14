@@ -1,0 +1,21 @@
+title: Automated CTI Detection - 198.51.100.42
+id: apexintel-afe4e7a9
+status: experimental
+description: Auto-generated detection rule from ApexIntel feed for high-risk IoC (198.51.100.42).
+references:
+    - https://nvd.nist.gov/vuln/detail/2026-3001
+author: ApexIntel Detection Engine
+date: 2026-08-14
+tags:
+    - attack.initial_access
+    - cti.apexintel
+logsource:
+    category: network_connection
+    product: any
+detection:
+    selection:
+        DestinationIp: '198.51.100.42'
+    condition: selection
+falsepositives:
+    - Known benign business partners
+level: high

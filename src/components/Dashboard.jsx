@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { fetchEpssScores } from "../services/epssService";
+import { ThreatCard } from "./ThreatCard";
 import { fetchCisaKevCatalog } from "../services/cisaService";
 import { fetchSecurityNews } from "../services/newsService";
 import {
@@ -16,6 +18,8 @@ export const Dashboard = () => {
 	const [selectedCategory, setSelectedCategory] =
 		useState("All");
 
+	const [epssScores, setEpssScores] = useState({});
+
 	useEffect(() => {
 		const loadData = async () => {
 			try {
@@ -25,8 +29,18 @@ export const Dashboard = () => {
 						fetchCisaKevCatalog(),
 						fetchSecurityNews(),
 					]);
-				setKevData(cisaRes.vulnerabilities || []);
+
+				const vulns = cisaRes.vulnerabilities || [];
+				setKevData(vulns);
 				setNewsData(newsRes || []);
+
+				// Fetch EPSS scores for top active KEV CVEs
+				const cveIds = vulns
+					.map((v) => v.cveID)
+					.filter(Boolean);
+				const epssResult =
+					await fetchEpssScores(cveIds);
+				setEpssScores(epssResult);
 			} catch (err) {
 				setError(
 					"Failed to load threat intelligence feeds.",
@@ -211,18 +225,27 @@ export const Dashboard = () => {
 				<p style={{ color: "#ef4444" }}>{error}</p>
 			)}
 
-			{/* Results Count */}
+			{/* Grid Display of Threat Cards */}
 			{!loading && !error && (
-				<p
+				<div
 					style={{
-						fontSize: "0.875rem",
-						color: "#64748b",
-						marginBottom: "1rem",
+						display: "grid",
+						gridTemplateColumns:
+							"repeat(auto-fill, minmax(320px, 1fr))",
+						gap: "1.5rem",
 					}}
 				>
-					Showing {filteredData.length} active
-					intelligence records
-				</p>
+					{filteredData.map((item, idx) => (
+						<ThreatCard
+							key={
+								item.cveID || item.id || idx
+							}
+							item={item}
+							type={activeTab}
+							epssData={epssScores}
+						/>
+					))}
+				</div>
 			)}
 		</div>
 	);

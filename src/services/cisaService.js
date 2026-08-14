@@ -1,5 +1,10 @@
-const CISA_KEV_URL =
-	"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
+// Uses Vite proxy in development, falls back to CORS proxy for static production builds
+const CISA_KEV_URL = import.meta.env.DEV
+	? "/api/cisa/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+	: "https://api.allorigins.win/raw?url=" +
+		encodeURIComponent(
+			"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+		);
 
 export const fetchCisaKevCatalog = async () => {
 	try {
@@ -9,6 +14,7 @@ export const fetchCisaKevCatalog = async () => {
 				`Failed to fetch CISA KEV feed: ${response.statusText}`,
 			);
 		}
+
 		const data = await response.json();
 
 		const vulnerabilities = (
@@ -37,9 +43,9 @@ export const fetchCisaKevCatalog = async () => {
 		};
 	} catch (error) {
 		console.error(
-			"Error in fetchCisaKevCatalog",
+			"Error in fetchCisaKevCatalog:",
 			error,
 		);
-		throw error;
+		return { vulnerabilities: [] }; // Return empty array so UI doesn't crash
 	}
 };

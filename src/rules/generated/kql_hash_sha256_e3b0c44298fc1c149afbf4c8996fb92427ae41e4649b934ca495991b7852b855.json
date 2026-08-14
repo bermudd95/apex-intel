@@ -1,0 +1,13 @@
+{
+  "name": "ApexIntel CTI - Malicious SHA256 Match: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "enabled": true,
+  "risk_score": 50,
+  "severity": "high",
+  "query": "file.hash.sha256 : \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\" or process.pe.file_hash.sha256 : \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"",
+  "tags": [
+    "ApexIntel",
+    "CTI-Automated",
+    "CVE-2026-8888"
+  ],
+  "updated_at": "2026-08-14T15:05:36.465676"
+}

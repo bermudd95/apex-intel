@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ApexIntel Generated Rules
+rules/generated/*.json
+rules/generated/*.yml
+!rules/generated/.gitkeep

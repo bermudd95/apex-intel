@@ -1,0 +1,13 @@
+{
+  "name": "ApexIntel CTI - Malicious IP Match: 198.51.100.42",
+  "enabled": true,
+  "risk_score": 75,
+  "severity": "high",
+  "query": "destination.ip : \"198.51.100.42\" OR source.ip : \"198.51.100.42\"",
+  "tags": [
+    "ApexIntel",
+    "CTI-Automated",
+    "CVE-2026-3001"
+  ],
+  "updated_at": "2026-08-14T15:05:36.459623"
+}
